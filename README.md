@@ -2,23 +2,16 @@
 
 A browser-native 2D metroidvania foundation focused on continuous spaces, deliberate movement, and testable physics.
 
-## First playable slice
-- Canvas 2D rendering, with no runtime framework dependency.
-- Fixed-step simulation at 120 Hz.
-- Player acceleration, air control, jump buffering, coyote time, and smooth camera follow.
-- One-way stair treads intended to support landing while preserving the underpass.
-- Continuous spatial layout: 庭心 above 燃灰井, joined by a physical shaft; no portals or scene teleports.
-- Node built-in regression tests and GitHub Actions quality gate.
+## Run on Windows
+Extract the project ZIP and double-click `启动游戏.bat`. It starts a local web server and opens the game in your browser. Keep the terminal window open while playing; close it to stop the server.
 
-## Run
-Requires Node.js 20+.
+**Do not double-click `index.html` directly.** The project uses JavaScript ES modules, which browsers block on the `file://` protocol. If you prefer to start the server manually, run `npm start` (Node.js 20+) or `py -m http.server 4173 --bind 127.0.0.1`, then open http://127.0.0.1:4173.
 
+## Development checks
 ```sh
 npm test
 npm run check
-npm start
 ```
-Open http://localhost:4173.
 
 ## Controls
 A/D or arrow keys: move; Space/W/Up: jump; M: map; Esc: close map.
