@@ -1,28 +1,49 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo Starting Ashen Reliquary local server...
-where node >nul 2>nul
-if not errorlevel 1 (
-  start "Ashen Reliquary Server" cmd /k "node server.js"
-  goto wait_server
-)
-where py >nul 2>nul
-if not errorlevel 1 (
-  start "Ashen Reliquary Server" cmd /k "py -m http.server 4173 --bind 127.0.0.1"
-  goto wait_server
-)
-where python >nul 2>nul
-if not errorlevel 1 (
-  start "Ashen Reliquary Server" cmd /k "python -m http.server 4173 --bind 127.0.0.1"
-  goto wait_server
-)
 echo.
+echo ==========================================
+echo   ASHEN RELIQUARY - LOCAL GAME SERVER
+echo ==========================================
+echo.
+echo The server will run in THIS window.
+echo Keep this window open while playing.
+echo.
+
+where node >nul 2>nul
+if not errorlevel 1 goto use_node
+
+where py >nul 2>nul
+if not errorlevel 1 goto use_py
+
+where python >nul 2>nul
+if not errorlevel 1 goto use_python
+
 echo ERROR: Node.js or Python 3 was not found.
-echo Install Node.js 20+ or Python 3, then double-click this file again.
+echo Install Node.js 20+ or Python 3, then run this file again.
 pause
 exit /b 1
 
-:wait_server
-echo Waiting for the local server to respond...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$url='http://127.0.0.1:4173/'; $deadline=(Get-Date).AddSeconds(20); while((Get-Date) -lt $deadline){ try { $r=Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 2; if($r.StatusCode -eq 200){ Start-Process $url; Write-Host 'Game opened in your browser.'; exit 0 } } catch {}; Start-Sleep -Milliseconds 500 }; Write-Host 'ERROR: Server did not respond. Check the Ashen Reliquary Server window for the error message.' -ForegroundColor Red; Read-Host 'Press Enter to close'; exit 1"
+:use_node
+echo Starting Node.js server...
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 2; Start-Process 'http://127.0.0.1:4173'"
+node server.js
+goto server_stopped
+
+:use_py
+echo Starting Python web server...
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 2; Start-Process 'http://127.0.0.1:4173'"
+py -m http.server 4173 --bind 127.0.0.1
+goto server_stopped
+
+:use_python
+echo Starting Python web server...
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 2; Start-Process 'http://127.0.0.1:4173'"
+python -m http.server 4173 --bind 127.0.0.1
+goto server_stopped
+
+:server_stopped
+echo.
+echo The server has stopped or failed to start.
+echo Read the error message above. Do not close this window until you have copied it.
+pause
